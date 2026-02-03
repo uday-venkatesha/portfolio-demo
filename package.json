@@ -1,0 +1,17 @@
+{
+  "name": "uday-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio website for Uday Venkatesha - Data Analyst",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "portfolio",
+    "data-analyst",
+    "resume"
+  ],
+  "author": "Uday Venkatesha",
+  "license": "MIT"
+}

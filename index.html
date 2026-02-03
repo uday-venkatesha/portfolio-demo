@@ -184,17 +184,22 @@
             gap: 5px;
             cursor: pointer;
             padding: 5px;
+            z-index: 1001;
+            background: none;
+            border: none;
         }
 
         .mobile-menu-toggle span {
-            width: 25px;
-            height: 2px;
+            width: 30px;
+            height: 3px;
             background: var(--accent-primary);
             transition: all 0.3s ease;
+            border-radius: 2px;
+            display: block;
         }
 
         .mobile-menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
+            transform: rotate(45deg) translate(8px, 8px);
         }
 
         .mobile-menu-toggle.active span:nth-child(2) {
@@ -202,7 +207,26 @@
         }
 
         .mobile-menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Mobile menu overlay */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-overlay.active {
+            display: block;
+            opacity: 1;
         }
 
         /* Hero Section */
@@ -254,10 +278,13 @@
             font-family: var(--font-display);
             font-size: clamp(2rem, 8vw, 6rem);
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.2;
             margin-bottom: 1rem;
             animation: fadeInUp 0.8s ease 0.4s backwards;
             word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: manual;
+            max-width: 100%;
         }
 
         .glitch-text {
@@ -959,20 +986,23 @@
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .nav-links {
                 position: fixed;
-                top: 70px;
+                top: 0;
                 left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
+                width: 300px;
+                max-width: 80%;
+                height: 100vh;
                 background: rgba(10, 14, 26, 0.98);
                 backdrop-filter: blur(20px);
                 flex-direction: column;
-                padding: 2rem;
+                padding: 5rem 2rem 2rem;
                 gap: 2rem;
                 transition: left 0.3s ease;
                 border-right: 1px solid var(--border-color);
+                z-index: 999;
+                overflow-y: auto;
             }
 
             .nav-links.active {
@@ -983,17 +1013,44 @@
                 display: flex;
             }
 
+            .nav-link {
+                font-size: 1.1rem;
+                padding: 0.5rem 0;
+                width: 100%;
+            }
+
             .nav-link-cta {
                 width: 100%;
                 text-align: center;
+                padding: 1rem 1.5rem;
             }
 
+            .hero {
+                padding: 7rem 1.5rem 4rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 7vw, 3.5rem);
+                line-height: 1.15;
+                padding: 0 1rem;
+            }
+
+            .hero-description {
+                font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+            }
+
+            .stat-number {
+                font-size: clamp(2rem, 6vw, 2.8rem);
+            }
+        }
+
+        @media (max-width: 768px) {
             .hero {
                 padding: 6rem 1rem 3rem;
             }
 
             .hero-title {
-                font-size: clamp(1.8rem, 10vw, 3rem);
+                font-size: clamp(1.5rem, 12vw, 3rem);
             }
 
             .timeline {
@@ -1055,11 +1112,11 @@
     <nav class="navbar">
         <div class="nav-content">
             <div class="logo">UV<span class="cursor-blink">_</span></div>
-            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             <div class="nav-links" id="navLinks">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#experience" class="nav-link">Experience</a>
@@ -1069,6 +1126,7 @@
             </div>
         </div>
     </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -1513,18 +1571,28 @@
         // Mobile Menu Toggle
         const mobileMenuToggle = document.getElementById('mobileMenuToggle');
         const navLinks = document.getElementById('navLinks');
+        const navOverlay = document.getElementById('navOverlay');
 
-        mobileMenuToggle.addEventListener('click', function() {
-            this.classList.toggle('active');
+        function toggleMobileMenu() {
+            mobileMenuToggle.classList.toggle('active');
             navLinks.classList.toggle('active');
-        });
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMobileMenu() {
+            mobileMenuToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+            navOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        navOverlay.addEventListener('click', closeMobileMenu);
 
         // Close mobile menu when clicking a link
         document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', function() {
-                mobileMenuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
+            link.addEventListener('click', closeMobileMenu);
         });
 
         // Smooth scroll for navigation links

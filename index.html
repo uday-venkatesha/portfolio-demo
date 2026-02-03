@@ -4,17 +4,409 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uday Venkatesha | Data Analyst</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #131825;
+            --bg-tertiary: #1a1f35;
+            --accent-primary: #00f0ff;
+            --accent-secondary: #ff006e;
+            --accent-tertiary: #7b2cbf;
+            --text-primary: #ffffff;
+            --text-secondary: #b4bcd0;
+            --text-muted: #6b7280;
+            --border-color: rgba(0, 240, 255, 0.2);
+            --glow-color: rgba(0, 240, 255, 0.5);
+            --font-display: 'Syne', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-mono);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .data-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(123, 44, 191, 0.06) 0%, transparent 50%);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            text-shadow: 0 0 20px var(--glow-color);
+        }
+
+        .cursor-blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link-cta {
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            border-radius: 50px;
+            color: var(--text-primary);
+        }
+
+        .nav-link-cta::after {
+            display: none;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 1s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 1.2s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            color: var(--text-primary);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .section {
+            position: relative;
+            padding: 6rem 2rem;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            position: relative;
+        }
+
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-left p, .footer-right p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Animated background -->
     <div class="bg-grid"></div>
     <div class="data-particles"></div>
     
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-content">
             <div class="logo">UV<span class="cursor-blink">_</span></div>
@@ -28,7 +420,6 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
             <div class="hero-label">
@@ -46,413 +437,25 @@
             </p>
             <div class="hero-stats">
                 <div class="stat-item">
-                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-number">15</div>
                     <div class="stat-label">% Churn Reduction</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number" data-target="150">0</div>
+                    <div class="stat-number">150</div>
                     <div class="stat-label">K Annual Savings</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number" data-target="18">0</div>
+                    <div class="stat-number">18</div>
                     <div class="stat-label">% Defect Reduction</div>
                 </div>
             </div>
             <div class="hero-cta">
                 <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="#projects" class="btn btn-secondary">View Projects</a>
+                <a href="mailto:uday.v@jobstechmails.com" class="btn btn-secondary">Send Email</a>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section about-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">01</span>
-                <h2 class="section-title">About Me</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="lead-text">
-                        I'm a data analyst with a passion for turning raw data into strategic business decisions. 
-                        With expertise spanning machine learning, statistical analysis, and cloud technologies, 
-                        I specialize in building end-to-end data solutions that deliver measurable impact.
-                    </p>
-                    <p>
-                        Currently pursuing my Master's in Data Science at Illinois Institute of Technology, 
-                        I combine academic rigor with hands-on industry experience from PNC and Vivma Software. 
-                        My approach blends technical excellence with business acumen, ensuring that every analysis 
-                        drives real-world outcomes.
-                    </p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <div class="highlight-icon">📊</div>
-                            <div class="highlight-text">
-                                <strong>Advanced Analytics</strong>
-                                <span>Predictive modeling & statistical analysis</span>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">☁️</div>
-                            <div class="highlight-text">
-                                <strong>Cloud Architecture</strong>
-                                <span>AWS, Azure, Snowflake expertise</span>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon">🤖</div>
-                            <div class="highlight-text">
-                                <strong>Machine Learning</strong>
-                                <span>TensorFlow, PyTorch, scikit-learn</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-education">
-                    <div class="education-card">
-                        <div class="education-header">
-                            <div class="education-icon">🎓</div>
-                            <div>
-                                <h3>Master of Science in Data Science</h3>
-                                <p>Illinois Institute of Technology, Chicago</p>
-                            </div>
-                        </div>
-                        <div class="education-date">Expected May 2025</div>
-                    </div>
-                    <div class="education-card">
-                        <div class="education-header">
-                            <div class="education-icon">🎓</div>
-                            <div>
-                                <h3>Bachelor of Engineering</h3>
-                                <p>Computer Engineering, Presidency University</p>
-                            </div>
-                        </div>
-                        <div class="education-date">August 2023</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section experience-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">02</span>
-                <h2 class="section-title">Work Experience</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="experience-header">
-                            <div>
-                                <h3 class="experience-title">Data Analyst</h3>
-                                <div class="experience-company">PNC Financial Services</div>
-                            </div>
-                            <div class="experience-date">Oct 2024 - Present</div>
-                        </div>
-                        <ul class="experience-list">
-                            <li>Conducted statistical analyses on complex financial datasets using Python and R, uncovering customer churn patterns that led to a <strong>15% reduction in churn</strong></li>
-                            <li>Designed and optimized SQL databases, reducing average query execution time by <strong>30%</strong></li>
-                            <li>Developed 6 interactive Tableau dashboards for key financial metrics and customer behavior trends</li>
-                            <li>Built predictive models for loan default assessment, saving <strong>$150K annually</strong></li>
-                            <li>Led customer insights projects using PySpark and Alteryx to drive service improvements</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">R</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">Tableau</span>
-                            <span class="tech-tag">PySpark</span>
-                            <span class="tech-tag">scikit-learn</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="experience-header">
-                            <div>
-                                <h3 class="experience-title">Data Analyst</h3>
-                                <div class="experience-company">Vivma Software Inc</div>
-                            </div>
-                            <div class="experience-date">Aug 2021 - Jul 2023</div>
-                        </div>
-                        <ul class="experience-list">
-                            <li>Orchestrated end-to-end data pipelines using AWS and Snowflake, improving predictive accuracy for user behavior analysis</li>
-                            <li>Developed 5 Power BI dashboards providing real-time KPI visibility including CAC and churn rate</li>
-                            <li>Led cross-functional teams in implementing product recommendation algorithms, improving e-commerce conversion rates</li>
-                            <li>Reduced data quality issues by <strong>30%</strong> through robust ETL workflows using PySpark</li>
-                            <li>Created monthly analytical reports that increased operational efficiency</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tech-tag">AWS</span>
-                            <span class="tech-tag">Snowflake</span>
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">PySpark</span>
-                            <span class="tech-tag">Git</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section projects-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">03</span>
-                <h2 class="section-title">Featured Projects</h2>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon">🥗</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">NutriTrack AI</h3>
-                        <p class="project-description">
-                            An intelligent nutrition tracking application that leverages OpenAI's API and MongoDB 
-                            to process natural language food entries and provide real-time nutritional analysis 
-                            with interactive visualizations.
-                        </p>
-                        <div class="project-features">
-                            <span class="feature">Natural Language Processing</span>
-                            <span class="feature">Real-time Analysis</span>
-                            <span class="feature">Interactive Dashboards</span>
-                        </div>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Streamlit</span>
-                            <span class="tech-tag">OpenAI</span>
-                            <span class="tech-tag">MongoDB</span>
-                            <span class="tech-tag">Langchain</span>
-                            <span class="tech-tag">Python</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-visual">
-                        <div class="project-icon">🔬</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Manufacturing Yield Optimization</h3>
-                        <p class="project-description">
-                            Machine learning system for semiconductor fabrication that predicts wafer failures 
-                            using sensor data, reducing defect rates by 18% and enabling proactive quality control.
-                        </p>
-                        <div class="project-features">
-                            <span class="feature">Predictive Analytics</span>
-                            <span class="feature">18% Defect Reduction</span>
-                            <span class="feature">Real-time Monitoring</span>
-                        </div>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Machine Learning</span>
-                            <span class="tech-tag">Tableau</span>
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Sensor Data</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section skills-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">04</span>
-                <h2 class="section-title">Technical Skills</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="category-icon">💻</span>
-                        Programming
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">Python</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 95%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">R</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">SQL</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="category-icon">🤖</span>
-                        Machine Learning
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">scikit-learn</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">TensorFlow</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">PyTorch</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="category-icon">📊</span>
-                        Visualization
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">Tableau</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Power BI</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Matplotlib</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 88%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <span class="category-icon">☁️</span>
-                        Cloud & Data
-                    </h3>
-                    <div class="skill-list">
-                        <div class="skill-item">
-                            <span class="skill-name">AWS</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Snowflake</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">PySpark</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 82%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="additional-skills">
-                <div class="skill-badge-group">
-                    <h4>Databases</h4>
-                    <div class="skill-badges">
-                        <span class="badge">PostgreSQL</span>
-                        <span class="badge">MySQL</span>
-                        <span class="badge">MS SQL Server</span>
-                        <span class="badge">Oracle</span>
-                    </div>
-                </div>
-                <div class="skill-badge-group">
-                    <h4>ETL Tools</h4>
-                    <div class="skill-badges">
-                        <span class="badge">Apache Airflow</span>
-                        <span class="badge">Alteryx</span>
-                        <span class="badge">dbt</span>
-                    </div>
-                </div>
-                <div class="skill-badge-group">
-                    <h4>Methodologies</h4>
-                    <div class="skill-badges">
-                        <span class="badge">Agile</span>
-                        <span class="badge">SDLC</span>
-                        <span class="badge">A/B Testing</span>
-                        <span class="badge">Regression Analysis</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-number">05</span>
-                <h2 class="section-title">Get In Touch</h2>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <p class="contact-lead">
-                        I'm always interested in new opportunities, collaborations, and challenging data problems. 
-                        Let's connect and see how we can work together.
-                    </p>
-                    <div class="contact-methods">
-                        <a href="/cdn-cgi/l/email-protection#047160657d2a72446e6b66777061676c69656d68772a676b69" class="contact-method">
-                            <div class="method-icon">📧</div>
-                            <div class="method-details">
-                                <div class="method-label">Email</div>
-                                <div class="method-value"><span class="__cf_email__" data-cfemail="0a7f6e6b73247c4a606568797e6f6962676b63667924696567">[email&#160;protected]</span></div>
-                            </div>
-                        </a>
-                        <a href="tel:872-904-5044" class="contact-method">
-                            <div class="method-icon">📱</div>
-                            <div class="method-details">
-                                <div class="method-label">Phone</div>
-                                <div class="method-value">872-904-5044</div>
-                            </div>
-                        </a>
-                        <a href="https://linkedin.com/in/uday-venkatesha" class="contact-method" target="_blank">
-                            <div class="method-icon">💼</div>
-                            <div class="method-details">
-                                <div class="method-label">LinkedIn</div>
-                                <div class="method-value">Connect with me</div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -467,6 +470,31 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.style.background = 'rgba(10, 14, 26, 0.95)';
+                navbar.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.3)';
+            } else {
+                navbar.style.background = 'rgba(10, 14, 26, 0.8)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
 </body>
 </html>
